@@ -4,6 +4,7 @@
   - sort -r : 逆序
 
 > df -h 
+
 > lsblk            (list block devices)
 
 #### 抓包
