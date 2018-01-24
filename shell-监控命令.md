@@ -26,55 +26,6 @@ THREAD DISPLAY
    -m     Show threads after processes.
    -T     Show threads, possibly with SPID column.
 ```
-> 查看线程的pid cpu lwp(线程id) args(启动命令)
-```shell
-[fps@ trunk_131 trunk]$ ps -eL -o pid,%cpu,lwp,args|grep "trunk_gate -s WorldGate --GateId=0"
-PID %CPU   LWP COMMAND
- 9847  0.0  9847 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0  9864 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0  9881 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0  9885 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.1  9886 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0  9887 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0  9888 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0  9889 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.1  9890 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.2  9891 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0 10191 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.0 10192 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.2 10193 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.2 10194 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
- 9847  0.2 10195 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-13803  0.0 13803 grep --color=auto trunk_gate -s WorldGate --GateId=0
-[fps@ trunk_131 trunk]$ 
-
-```
-
-> 显示相关线程信息
-- 参数'H'，显示线程相关的信息
-- -e此参数的效果和指定"A"参数相同 显示所有
-- -o用户自定义格式
-```shell
-[fps@ trunk_131 trunk]$ ps H -eo user,pid,ppid,tid,time,%cpu,cmd --sort=%cpu |grep "trunk_gate -s WorldGate --GateId=0"
-USER       PID  PPID   TID     TIME %CPU CMD
-fps       9847  9791  9847 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9864 00:00:04  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9881 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9885 00:00:01  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9887 00:00:02  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9888 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9889 00:00:03  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791 10191 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791 10192 00:00:01  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps      15589  9656 15589 00:00:00  0.0 grep --color=auto trunk_gate -s WorldGate --GateId=0
-fps       9847  9791  9886 00:00:07  0.1 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9890 00:00:08  0.1 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791  9891 00:00:20  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791 10193 00:00:18  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791 10194 00:00:19  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-fps       9847  9791 10195 00:00:19  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
-
-```
 
 ```
 USER    用户名
@@ -110,6 +61,58 @@ NI    优先级(Nice)
 PRI    进程优先级编号(Priority)
 WCHAN    进程正在睡眠的内核函数名称；该函数的名称是从/root/system.map文件中获得的。
 FLAGS    与进程相关的数字标识
+```
+
+> 查看线程的pid cpu lwp(线程id) args(启动命令)
+- ps -eL -o pid,%cpu,lwp,args|grep "...."
+
+```shell
+[fps@ trunk_131 trunk]$ ps -eL -o pid,%cpu,lwp,args|grep "trunk_gate -s WorldGate --GateId=0"
+PID %CPU   LWP COMMAND
+ 9847  0.0  9847 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0  9864 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0  9881 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0  9885 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.1  9886 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0  9887 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0  9888 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0  9889 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.1  9890 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.2  9891 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0 10191 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.0 10192 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.2 10193 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.2 10194 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+ 9847  0.2 10195 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+13803  0.0 13803 grep --color=auto trunk_gate -s WorldGate --GateId=0
+[fps@ trunk_131 trunk]$ 
+
+```
+
+> 显示相关线程信息
+- ps H -eo user,pid,ppid,tid,time,%cpu,cmd --sort=%cpu |grep "..."
+- 参数'H'，显示线程相关的信息
+- -e此参数的效果和指定"A"参数相同 显示所有
+- -o用户自定义格式
+```shell
+[fps@ trunk_131 trunk]$ ps H -eo user,pid,ppid,tid,time,%cpu,cmd --sort=%cpu |grep "trunk_gate -s WorldGate --GateId=0"
+USER       PID  PPID   TID     TIME %CPU CMD
+fps       9847  9791  9847 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9864 00:00:04  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9881 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9885 00:00:01  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9887 00:00:02  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9888 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9889 00:00:03  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791 10191 00:00:00  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791 10192 00:00:01  0.0 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps      15589  9656 15589 00:00:00  0.0 grep --color=auto trunk_gate -s WorldGate --GateId=0
+fps       9847  9791  9886 00:00:07  0.1 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9890 00:00:08  0.1 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791  9891 00:00:20  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791 10193 00:00:18  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791 10194 00:00:19  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
+fps       9847  9791 10195 00:00:19  0.2 /usr/local/mmo/trunk/Server/RunMonitor/../trunk_gate -s WorldGate --GateId=0 --LocalIP=192.168.51.131 --ClientTimeOut=20m
 
 ```
 
