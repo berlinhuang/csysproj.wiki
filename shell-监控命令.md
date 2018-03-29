@@ -1,3 +1,13 @@
+#### cpu信息
+> 查看物理cpu个数
+grep 'physical id' /proc/cpuinfo | sort -u
+
+> 查看核心数量
+grep 'core id' /proc/cpuinfo | sort -u | wc -l
+
+> 查看线程数
+grep 'processor' /proc/cpuinfo | sort -u | wc -l
+
 #### 磁盘空间
 > du -h --time --max-depth=1 | sort -hr                       (disk usage)按大小排序目录
   - sort -h : human readable numgers (e.g.,2K 1G)
