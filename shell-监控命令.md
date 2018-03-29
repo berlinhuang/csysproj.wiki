@@ -1,11 +1,12 @@
 #### cpu信息
 > 查看物理cpu个数
+
 grep 'physical id' /proc/cpuinfo | sort -u
-
 > 查看核心数量
-grep 'core id' /proc/cpuinfo | sort -u | wc -l
 
+grep 'core id' /proc/cpuinfo | sort -u | wc -l
 > 查看线程数
+
 grep 'processor' /proc/cpuinfo | sort -u | wc -l
 
 #### 磁盘空间
