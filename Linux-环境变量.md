@@ -1,6 +1,6 @@
 # 环境变量配置文件
 ### 1. 用户环境变量
-> ~/.bashrc
+> ~/.bashrc     （bash run contorl）
 1. 定义rm cp mv的alias别名
 2. 调用/etc/bashrc
 
